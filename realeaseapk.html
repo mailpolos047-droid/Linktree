@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+    <title>4RSEAN DESIGN · Official Links</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #EFF6FF 0%, #E2E8F0 100%);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 28px 20px;
+        }
+
+        /* main glass card — tema terang modern */
+        .link-container {
+            max-width: 600px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(20px);
+            border-radius: 56px;
+            padding: 40px 32px 48px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255,255,255,0.9);
+            transition: all 0.25s ease;
+        }
+
+        /* profile area */
+        .profile-top {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 34px;
+        }
+
+        .avatar-wrapper {
+            width: 128px;
+            height: 128px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FFFFFF, #E2E8F0);
+            padding: 4px;
+            margin-bottom: 20px;
+            box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.15);
+        }
+
+        .avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid white;
+            background: #F1F5F9;
+            display: block;
+        }
+
+        .display-name {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0F2B3D, #1E4A6F);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+            margin-bottom: 8px;
+        }
+
+        .bio-tag {
+            font-size: 14px;
+            font-weight: 500;
+            color: #2C3E66;
+            background: rgba(59, 130, 246, 0.1);
+            padding: 6px 16px;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+            letter-spacing: 0.2px;
+        }
+
+        /* action buttons (WA + CHANNEL) */
+        .primary-links {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-bottom: 44px;
+        }
+
+        .btn-primary {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: rgba(0, 0, 0, 0.02);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            padding: 18px 24px;
+            border-radius: 80px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            transition: all 0.25s ease;
+            color: #0F2B3D;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+
+        .btn-primary i {
+            font-size: 26px;
+            transition: transform 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: white;
+            transform: translateY(-3px);
+            border-color: rgba(0, 0, 0, 0.15);
+            box-shadow: 0 18px 28px -12px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .wa-btn {
+            background: linear-gradient(105deg, #E8F5E9, #FFFFFF);
+            border-left: 4px solid #25D366;
+        }
+
+        .channel-btn {
+            background: linear-gradient(105deg, #E3F2FD, #FFFFFF);
+            border-left: 4px solid #0A66C2;
+        }
+
+        /* divider */
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin: 26px 0 30px;
+        }
+        .divider-line {
+            height: 1px;
+            background: rgba(0, 0, 0, 0.12);
+            flex: 1;
+        }
+        .divider-icon {
+            font-size: 14px;
+            color: #5B6E8C;
+            letter-spacing: 1px;
+        }
+
+        /* social grid — nama platform tidak disingkat, label lengkap */
+        .social-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 28px;
+            margin-top: 12px;
+        }
+
+        .social-icon {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            min-width: 70px;
+        }
+
+        .icon-circle {
+            width: 60px;
+            height: 60px;
+            background: #F8FAFE;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: #1E293B;
+            transition: all 0.25s;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.02);
+        }
+
+        .social-label {
+            font-size: 12px;
+            font-weight: 500;
+            color: #334155;
+            letter-spacing: 0.2px;
+            white-space: nowrap;
+        }
+
+        .social-icon:hover .icon-circle {
+            background: #FFFFFF;
+            transform: translateY(-5px);
+            box-shadow: 0 12px 18px -8px rgba(0, 0, 0, 0.15);
+            border-color: rgba(0, 0, 0, 0.1);
+        }
+
+        .social-icon:hover .social-label {
+            color: #0F2B3D;
+            font-weight: 600;
+        }
+
+        /* brand hover nuances */
+        .social-icon:hover .fa-instagram { color: #E4405F; }
+        .social-icon:hover .fa-x-twitter { color: #000000; }
+        .social-icon:hover .fa-tiktok { color: #010101; }
+        .social-icon:hover .fa-facebook-f { color: #1877F2; }
+        .social-icon:hover .fa-youtube { color: #FF0000; }
+        .social-icon:hover .fa-github { color: #1F2A3E; }
+        .social-icon:hover .fa-discord { color: #5865F2; }
+
+        /* footer */
+        .footer-note {
+            text-align: center;
+            margin-top: 42px;
+            font-size: 12px;
+            color: #5B6E8C;
+            letter-spacing: 0.3px;
+            font-weight: 500;
+        }
+
+        @media (max-width: 520px) {
+            .glass-card {
+                padding: 30px 20px 38px;
+            }
+            .btn-primary {
+                padding: 14px 18px;
+                font-size: 16px;
+            }
+            .icon-circle {
+                width: 54px;
+                height: 54px;
+                font-size: 26px;
+            }
+            .social-label {
+                font-size: 10px;
+                white-space: normal;
+                text-align: center;
+            }
+            .social-grid {
+                gap: 20px;
+            }
+            .avatar-wrapper {
+                width: 108px;
+                height: 108px;
+            }
+            .display-name {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="link-container">
+        <div class="glass-card">
+            <!-- PROFIL BULAT -->
+            <div class="profile-top">
+                <div class="avatar-wrapper">
+                    <img class="avatar" src="https://files.catbox.moe/sovfx7.jpg" alt="4RSEAN DESIGN profile" onerror="this.src='https://ui-avatars.com/api/?background=1E3A5F&color=fff&size=120&bold=true&name=4RSEAN'">
+                </div>
+                <div class="display-name">4RSEAN DESIGN</div>
+                <div class="bio-tag">✦ Digital Identity | Modern Creative ✦</div>
+            </div>
+
+            <!-- LINK UTAMA : NOMOR WA + SALURAN -->
+            <div class="primary-links">
+                <a href="https://wa.me/6289529807342" target="_blank" rel="noopener noreferrer" class="btn-primary wa-btn">
+                    <i class="fab fa-whatsapp"></i> 
+                    <span>WhatsApp · Nomor Whatsapp 4Rsean Design</span>
+                    <i class="fas fa-arrow-right" style="font-size: 14px; margin-left: auto; opacity:0.6"></i>
+                </a>
+                <a href="https://whatsapp.com/channel/0029Vb8JGKlEQIauCN21Ya3g" target="_blank" rel="noopener noreferrer" class="btn-primary channel-btn">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>Saluran WhatsApp Resmi 4RSean Design</span>
+                    <i class="fas fa-arrow-right" style="font-size: 14px; margin-left: auto; opacity:0.6"></i>
+                </a>
+            </div>
+
+            <!-- DIVIDER ELEGAN -->
+            <div class="divider">
+                <div class="divider-line"></div>
+                <div class="divider-icon"><i class="fas fa-share-alt"></i></div>
+                <div class="divider-line"></div>
+            </div>
+
+            <!-- SOSIAL MEDIA GRID: nama lengkap tidak disingkat -->
+            <div class="social-grid">
+                <!-- X (Twitter) label lengkap -->
+                <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" class="social-icon">
+                    <div class="icon-circle"><i class="fab fa-x-twitter"></i></div>
+                    <span class="social-label">X (Twitter)</span>
+                </a>
+                <!-- Instagram -->
+                <a href="https://www.instagram.com/4rseandesign?igsh=OG1iNjB6eDl3ZTB3" target="_blank" rel="noopener noreferrer" class="social-icon">
+                    <div class="icon-circle"><i class="fab fa-instagram"></i></div>
+                    <span class="social-label">Instagram</span>
+                </a>
+                <!-- WhatsApp -->
+                <a href="https://wa.me/6289529807342" target="_blank" rel="noopener noreferrer" class="social-icon">
+                    <div class="icon-circle"><i class="fab fa-whatsapp"></i></div>
+                    <span class="social-label">WhatsApp</span>
+                </a>
+                <!-- TikTok -->
+                <a href="https://tiktok.com/@rizzeditam12" target="_blank" rel="noopener noreferrer" class="social-icon">
+                    <div class="icon-circle"><i class="fab fa-tiktok"></i></div>
+                    <span class="social-label">TikTok</span>
+                </a>
+                <!-- Facebook -->
+                <a href="https://facebook.com/" target="_blank" rel="noopener noreferrer" class="social-icon">
+                    <div class="icon-circle"><i class="fab fa-facebook-f"></i></div>
+                    <span class="social-label">Facebook</span>
+                </a>
+                <!-- YouTube -->
+                <a href="https://youtube.com/" target="_blank" rel="noopener noreferrer" class="social-icon">
+                    <div class="icon-circle"><i class="fab fa-youtube"></i></div>
+                    <span class="social-label">YouTube</span>
+                </a>
+                <!-- GitHub -->
+                <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="social-icon">
+                    <div class="icon-circle"><i class="fab fa-github"></i></div>
+                    <span class="social-label">GitHub</span>
+                </a>
+                <!-- Discord (opsional, memberi kesan modern & lengkap) -->
+                <a href="https://discord.gg/" target="_blank" rel="noopener noreferrer" class="social-icon">
+                    <div class="icon-circle"><i class="fab fa-discord"></i></div>
+                    <span class="social-label">Discord</span>
+                </a>
+            </div>
+
+            <div class="footer-note">
+                <i class="fas fa-bolt" style="margin-right: 6px;"></i> 4RSEAN DESIGN · official link hub
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // fallback jika gambar profil bermasalah
+        (function() {
+            const profileImg = document.querySelector('.avatar');
+            if(profileImg) {
+                profileImg.addEventListener('error', function() {
+                    this.src = 'https://ui-avatars.com/api/?background=1E3A8A&color=fff&size=128&bold=true&name=4RSEAN';
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
